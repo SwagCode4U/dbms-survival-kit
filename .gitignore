@@ -1,0 +1,110 @@
+# DBMS Survival Kit
+# .gitignore
+
+# ========================
+# OS Specific Files
+# ========================
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# ========================
+# Logs
+# ========================
+*.log
+logs/
+*.log.*
+
+# ========================
+# Temporary Files
+# ========================
+*.tmp
+*.temp
+*.bak
+*.backup
+*.old
+*.swp
+*.swo
+*~
+.#*
+
+# ========================
+# IDE & Editor Files
+# ========================
+.vscode/
+.idea/
+*.sublime-*
+*.sublime-workspace
+.vs/
+*.code-workspace
+.settings/
+
+# ========================
+# Compiled Files
+# ========================
+*.class
+*.exe
+*.o
+*.obj
+*.dll
+*.so
+*.dylib
+*.jar
+*.war
+*.ear
+
+# ========================
+# Build Outputs
+# ========================
+bin/
+build/
+dist/
+out/
+target/
+*.pyc
+__pycache__/
+*.pyo
+
+# ========================
+# Source Materials (don't commit)
+# ========================
+PDF/
+*.pdf
+*.docx
+*.doc
+*.pptx
+*.ppt
+
+# ========================
+# Downloads
+# ========================
+*.zip
+*.rar
+*.tar
+*.gz
+*.7z
+
+# ========================
+# Package Managers
+# ========================
+node_modules/
+package-lock.json
+yarn.lock
+Pipfile.lock
+
+# ========================
+# Misc
+# ========================
+*.lock
+*.seed
+*.pid
+*.pid.lock
+
+# ========================
+# DBMS Study Kit Specific
+# ========================
+assets/
+images/
+*.bak
+Special.Edition.Using.Oracle8.pdf
