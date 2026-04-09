@@ -152,6 +152,9 @@ SPOOL file.txt -- Save output
 DESC table     -- Show structure
 SET ECHO OFF   -- Hide commands
 SET TIMING ON  -- Show time
+GET filename   -- Load file into buffer
+SAVE filename  -- Save buffer to file
+LIST           -- Show buffer content
 ```
 
 ### Startup/Shutdown
@@ -181,6 +184,22 @@ imp user/pass FILE=file.dmp INDEXFILE=.sql-- Create indexes
 sqlldr user/pass control=file.ctl                     -- Normal
 sqlldr user/pass control=file.ctl DIRECT=TRUE        -- Direct
 sqlldr user/pass control=file.ctl LOG=load.log       -- With log
+
+-- LOAD parameter: Load only n records
+-- INFILE * : Inline data in control file
+-- BEGINDATA: Start of inline data
+```
+
+### Inline Data Example
+```sql
+LOAD DATA
+INFILE *  -- Inline data
+INTO TABLE employees
+FIELDS TERMINATED BY ','
+(emp_id, emp_name, salary)
+BEGINDATA
+100,John,50000
+101,Alice,60000
 ```
 
 ### Backup
@@ -190,6 +209,78 @@ ALTER TABLESPACE users BEGIN BACKUP;  -- Hot backup start
 ALTER TABLESPACE users END BACKUP;     -- Hot backup end
 ALTER DATABASE BACKUP CONTROLFILE TO '/backup/ctl.bak';
 ```
+
+### User Management
+```sql
+-- Change password
+ALTER USER username IDENTIFIED BY new_password;
+PASSWORD;  -- Change own password
+
+-- Create role
+CREATE ROLE role_name;
+GRANT privilege TO role_name;
+GRANT role_name TO user;
+```
+
+### Tablespace
+```sql
+-- Put tablespace offline/online
+ALTER TABLESPACE users OFFLINE;
+ALTER TABLESPACE users ONLINE;
+
+-- PCTINCREASE: autoextension percentage (0 = no autoextend)
+```
+
+### Package & Trigger
+```sql
+-- Drop package body
+DROP PACKAGE BODY package_name;
+DROP PACKAGE package_name;  -- full package
+
+-- Trigger system events
+CREATE TRIGGER trg_logon AFTER LOGON ON SCHEMA
+BEGIN
+  -- Audit code
+END;
+/
+```
+
+### Latch Request Modes
+- **Willing to Wait**: Default (tries again if busy)
+- **Nowait**: Returns immediately if busy
+
+### SQL*Plus Commands
+```sql
+GET filename      -- Load file into buffer
+SAVE filename     -- Save buffer to file
+LIST              -- Show buffer content
+RUN               -- Run buffer contents
+EDIT              -- Edit buffer
+CLEAR BUFFER      -- Clear buffer
+```
+
+### Trigger Drop
+```sql
+DROP TRIGGER trigger_name;
+-- or
+DROP TRIGGER schema.trigger_name;
+```
+
+### SQL*Loader LOAD Parameter
+- LOAD n: Load only n records
+- Default: Load all records
+
+### Fragmented Tablespace
+```sql
+-- Check fragmentation
+SELECT tablespace_name, SUM(bytes), COUNT(*) 
+FROM dba_free_space GROUP BY tablespace_name;
+
+-- Coalesce
+ALTER TABLESPACE users COALESCE;
+```
+
+---
 
 ### Locks
 ```sql
@@ -233,6 +324,27 @@ ALTER SYSTEM KILL SESSION 'sid,serial#'; -- Kill session
 - Cold backup = Database down
 - Hot backup = Database up + ARCHIVELOG
 - Recovery = Restore + Apply redo logs
+
+### Additional Exam Terms
+- **DBA**: Database Administrator - manages database
+- **LGWR**: Log Writer - writes redo logs to disk
+- **Dirty Blocks**: Modified blocks not yet written to disk
+- **Pinned Blocks**: Currently being used
+- **PCTINCREASE**: % growth when tablespace autoextends
+- **Logical Data**: User-view data (independent of physical)
+- **Physical Data**: Actual storage on disk
+- **Default EXP file**: expdat.dmp
+- **SQLLDR required**: control file + data file
+- **System Events**: LOGON, LOGOFF, STARTUP, SHUTDOWN
+- **SGA**: System Global Area - shared memory
+- **PMON**: Process Monitor - cleans up failed processes
+- **DBWR**: Database Writer - writes dirty blocks to disk
+- **SMON**: System Monitor - instance recovery
+- **Data files extension**: .dbf
+- **Dispatcher**: Used in Shared Server (MTS), NOT dedicated
+- **GET command**: Load file into SQL*Plus buffer
+- **LOAD parameter**: Number of records to load in SQL*Loader
+- **Fragmented Tablespace**: Coalesce with ALTER TABLESPACE COALESCE
 
 ---
 
@@ -286,6 +398,46 @@ ALTER SYSTEM KILL SESSION 'sid,serial#'; -- Kill session
 - [ ] Lock types
 - [ ] Cold vs Hot backup
 - [ ] Recovery types
+
+### Exam Specific (April 2025):
+- [ ] DBA definition
+- [ ] Dirty blocks in Buffer Cache
+- [ ] Change password: ALTER USER / PASSWORD
+- [ ] System database objects (tables, indexes, views)
+- [ ] Manual lock: LOCK TABLE IN EXCLUSIVE MODE
+- [ ] Latches: Automatic
+- [ ] LGWR = Log Writer
+- [ ] Tablespace offline/online
+- [ ] %ISOPEN cursor attribute
+- [ ] Discard file contents
+- [ ] Default EXP file: expdat.dmp
+- [ ] Trigger system events (LOGON, LOGOFF, etc.)
+- [ ] Drop package body
+- [ ] PCTINCREASE definition
+- [ ] SQLLDR compulsory: control + data file
+- [ ] Logical vs Physical data
+- [ ] Latch request modes (Willing to Wait, Nowait)
+
+### Exam Specific (April 2024):
+- [ ] SGA definition
+- [ ] Dispatcher: NOT used in dedicated connection (False)
+- [ ] Datafiles contain original data
+- [ ] DBWR writes dirty blocks
+- [ ] INIT.ORA parameter: db_name
+- [ ] Pinned blocks in Buffer Cache
+- [ ] SQL*Plus GET command
+- [ ] PMON = Process Monitor
+- [ ] FOR EACH ROW = Row trigger
+- [ ] Default mode in Procedure: IN
+- [ ] %ISFOUND checks rows found
+- [ ] Exception = Error handling
+- [ ] DROP TRIGGER syntax
+- [ ] Data file extension: .dbf
+- [ ] Default mode in Function: IN
+- [ ] FOR EACH ROW used in: Row trigger
+- [ ] LOAD parameter in SQL*Loader (records to load)
+- [ ] Discard file input? FALSE
+- [ ] Fragmented tablespace: COALESCE
 
 ---
 
